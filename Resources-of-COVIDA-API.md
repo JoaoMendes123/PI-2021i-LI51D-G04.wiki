@@ -1,1 +1,2 @@
-# This is the resources of COVIDA API
+# These are the resources of COVIDA API
+
