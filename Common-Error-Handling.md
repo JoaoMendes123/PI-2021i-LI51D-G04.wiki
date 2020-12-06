@@ -26,7 +26,7 @@ To resolve this issue, simply create the content you want to access, before tryi
 
 # 406 - Not Acceptable
 
-The 406 Error means that no content exists for the body parameters inserted. Example:
+The 406 Error means that no content exists for the body or query parameters inserted. Example:
 
 If you have a group with games which rating spans from 70 to 90, but use the sort functionality with the rating interval from 30 to 40, you'll get this response:
 ```
@@ -35,7 +35,7 @@ If you have a group with games which rating spans from 70 to 90, but use the sor
     "uri": "/covida/groups/sort/Group+1"
 }
 ```
-To resolve this issue, check the body parameters of your request.
+To resolve this issue, check the body and query parameters of your request.
 
 # 409 - Conflict
 
