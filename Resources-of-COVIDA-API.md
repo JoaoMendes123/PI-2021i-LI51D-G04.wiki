@@ -139,7 +139,7 @@ wanted to change the description this is how the body should be:
 
 Please check the Common Error Handling section if you get one of these.
 
-# List Groups
+# Listing Groups
 The list groups functionality lists every group present in the database, including their names, description, and the games they contain.
 ```
 GET /groups/list
@@ -204,3 +204,121 @@ curl
      * 404 - Not Found
 
 # Show a group
+```
+GET /groups/show/{groupName}
+```
+```
+curl
+```
+* Request:
+  
+  No additional information is needed in the Request
+* Response
+  * Success:
+    * Status code: 200
+    * Body example:
+      ```
+      ```
+  * Common Errors
+    * 404 - Not Found
+    * 406 - Not Acceptable
+
+Please check the Common Error Handling section if you get one of these.
+
+# Adding a game to a group
+```
+POST /groups/add/{groupName}
+```
+```
+curl
+```
+
+* Request:
+  * Body:
+    * gameID - The ID of the game you wish to add to the group
+    * example:
+      ```
+         {
+            "gameID" : "2223231"
+         }
+      ```
+To find the ID of the game you want, please use the Search functionality previously documented.
+
+* Response:
+  * Success:
+    * Status code: 200
+    * Body example:
+      ```
+      ```
+  * Common Errors:
+    * 422 - Unprocessable Entity
+    * 404 - Not Found
+    * 406 - Not Acceptable
+    * 409 - Conflict
+
+Please check the Common Error Handling section if you get one of these.
+
+# Removing a game from a group
+```
+DELETE /groups/remove/{groupName}
+```
+```
+curl
+```
+
+* Request:
+  * Body:
+    * gameID - The ID of the game you wish to add to the group
+    * example:
+      ```
+         {
+            "gameID" : "2223231"
+         }
+      ```
+To find the ID of the game you want, please use the Search functionality previously documented.
+
+* Response:
+  * Success:
+    * Status code: 200
+    * Body example:
+      ```
+      ```
+  * Common Errors:
+    * 422 - Unprocessable Entity
+    * 404 - Not Found
+    * 409 - Conflict
+    * 406 - Not Acceptable
+
+Please check the Common Error Handling section if you get one of these.
+# Getting the games in a group sorted by rating
+
+This functionality allows you to retrieve every game in a group in a descending order of rating. It is also possible to limit the rating interval on its max and min value, to get only a partial list of games whose rating is within the interval given.
+
+```
+GET /groups/sort/{groupName}
+```
+```
+curl
+```
+
+* Request:
+  * Body:
+    * max - The upper limit of the rating interval
+    * min - The lower limit of the rating interval
+    * example:
+      ```
+         {
+           "max" : "0",
+           "min" : "100"
+         }
+      ```
+* Response:
+  * Success:
+    * Status code: 200
+    * Body example:
+      ```
+      ```
+  * Common Errors:
+    * 406 - Not Acceptable
+
+Please check the Common Error Handling section if you get one of these.
