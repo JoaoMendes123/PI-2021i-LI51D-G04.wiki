@@ -1,8 +1,13 @@
-# These are the resources of COVIDA API
+# COVIDA API
 
+The COVIDA API provides a game-grouping service for you to organize your games by genre, preference, or any other way you would like!
+ 
+The base URL of this API is /covida/
+
+Every request and response that contain content on its body should have as a media type ```application/json```
 
 # Searching for games
-The search functionality allows you to search for games, giving as response a JSON containing up to 10 games, with their respective ID's, names and total ratings.
+The search resource allows you to search for games, giving as response a JSON containing up to 10 games, with their respective ID's, names and total ratings.
 
 ```
 GET /games/search
@@ -156,7 +161,7 @@ If you only wish to change one of the parameters you can do so by not including 
 Please check the Common Error Handling section if you get one of these.
 
 # Listing Groups
-The list groups functionality lists every group present in the database, including their names, description, and the games they contain.
+The list groups resource lists every group present in the database, including their names, description, and the games they contain.
 ```
 GET /groups/list
 ```
@@ -281,7 +286,7 @@ curl
             "gameID" : "2223231"
          }
       ```
-To find the ID of the game you want, please use the Search functionality previously documented.
+To find the ID of the game you want, please use the Search resource previously documented.
 
 * Response:
   * Success:
@@ -325,7 +330,7 @@ curl
             "gameID" : "2223231"
          }
       ```
-To find the ID of the game you want, please use the Search functionality previously documented.
+To find the ID of the game you want, please use the Search resource previously documented.
 
 * Response:
   * Success:
@@ -353,7 +358,7 @@ To find the ID of the game you want, please use the Search functionality previou
 Please check the Common Error Handling section if you get one of these.
 # Getting the games in a group sorted by rating
 
-This functionality allows you to retrieve every game in a group in a descending order of rating. It is also possible to limit the rating interval on its max and min value, to get only a partial list of games whose rating is within the interval given.
+This resource allows you to retrieve every game in a group in a descending order of rating. It is also possible to limit the rating interval on its max and min value, to get only a partial list of games whose rating is within the interval given.
 
 ```
 GET /groups/sort/{groupName}
