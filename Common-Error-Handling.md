@@ -1,3 +1,9 @@
+# 400 - Bad Request
+
+The 400 Error means the request was not well formed.
+
+To resolve this issue, please make sure your request is formed according to the documentation examples.
+
 # 404 - Not Found
 
 If you've encountered the 404 Error, it could mean one of two things:
@@ -30,6 +36,25 @@ If you have a group with games which rating spans from 70 to 90, but use the sor
 }
 ```
 To resolve this issue, check the body parameters of your request.
+
+# 409 - Conflict
+
+The 409 Error is sent when your request is valid but the server isn't able to complete the operation due to the parameters inserted. Examples:
+1. Trying to create a group with the name of a group that already exists. Which will get you this response:
+```
+{
+    "error": "Can't create new group with Group 1 because one already exists ",
+    "uri": "/covida/groups/create/Group+1"
+}
+```
+2. Trying to remove a game that isn't present in a game. Which will get you this response:
+```
+{
+    "error": "Couldn't find game Whirl Tour in group Group 1",
+    "uri": "/covida/groups/remove/Group+1"
+}
+```
+To resolve this issue, use the List Groups and Show Groups functionality to make sure the parameters you've inserted are valid.
 
 # 422 - Unprocessable Entity
 
