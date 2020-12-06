@@ -6,14 +6,16 @@ The base URL of this API is /covida/
 
 Every request and response that contain content on its body should have ```application/json``` as the media type 
 
+Anything delimited by [] should be replaced by the respective value for the variable
+
 # Searching for games
 The search resource allows you to search for games, giving as response a JSON containing up to 10 games, with their respective ID's, names and total ratings.
 
 ```
-GET /games/search
+GET /games/search?[name]
 ```
 ```
-curl
+curl -v localhost:8000/covida/games/search?name=[searchString]
 ```
 * Request:
   * Body: none
@@ -74,10 +76,10 @@ curl
 ```
 # Creating a group
 ```
-POST /groups/create/{groupName}
+POST /groups/create/[groupName]
 ```
 ```
-curl
+curl -v -X POST -H "Content-Type: application/json" -d "{\"desc\": \"[description]\"}" localhost:8000/covida/groups/create/[groupName]
 ```
 * Request
   * Body: 
@@ -113,10 +115,10 @@ Please check the Common Error Handling section if you get one of these.
 
 # Editing a Group
 ```
-PUT /groups/edit/{groupName}
+PUT /groups/edit/[groupName]
 ```
 ```
-curl
+curl -v -X PUT -H "Content-Type: application/json" -d "{\"newName\": \"[newName]\",\"newDesc\":\"[newDesc]\"}" localhost:8000/covida/groups/edit/[groupName]
 ```
 * Request
   * Body:
@@ -166,7 +168,7 @@ The list groups resource lists every group present in the database, including th
 GET /groups/list
 ```
 ```
-curl
+curl -v -X GET -H "Content-Type: application/json" localhost:8000/covida/groups/list
 ```
 * Request:
   
@@ -222,10 +224,10 @@ curl
 
 # Show a group
 ```
-GET /groups/show/{groupName}
+GET /groups/show/[groupName]
 ```
 ```
-curl
+curl -v -X GET -H "Content-Type: application/json" localhost:8000/covida/groups/show/[groupName]
 ```
 * Request:
   
@@ -271,10 +273,10 @@ Please check the Common Error Handling section if you get one of these.
 
 # Adding a game to a group
 ```
-POST /groups/add/{groupName}
+POST /groups/add/[groupName]
 ```
 ```
-curl
+curl -v -X POST -H "Content-Type: application/json" -d "{\"gameID\": \"[gameID]\"}" localhost:8000/covida/groups/add/[groupName]
 ```
 
 * Request:
@@ -315,10 +317,10 @@ Please check the Common Error Handling section if you get one of these.
 
 # Removing a game from a group
 ```
-DELETE /groups/remove/{groupName}
+DELETE /groups/remove/[groupName]
 ```
 ```
-curl
+curl -v -X DELETE -H "Content-Type: application/json" -d "{\"gameID\": \"[gameID]\"}" localhost:8000/covida/groups/remove/[groupName]
 ```
 
 * Request:
@@ -361,10 +363,10 @@ Please check the Common Error Handling section if you get one of these.
 This resource allows you to retrieve every game in a group in a descending order of rating. It is also possible to limit the rating interval on its max and min value, to get only a partial list of games whose rating is within the interval given.
 
 ```
-GET /groups/sort/{groupName}
+GET /groups/[groupName]?maxRating=[max]&minRating=[min]
 ```
 ```
-curl
+curl -v -X GET -H "Content-Type: application/json" localhost:8000/covida/groups/[groupName]?minRating=[min]&maxRating=[max]
 ```
 
 * Request:
