@@ -4,7 +4,7 @@ The COVIDA API provides a game-grouping service for you to organize your games b
  
 The base URL of this API is /covida/
 
-Every request and response that contain content on its body should have as a media type ```application/json```
+Every request and response that contain content on its body should have ```application/json``` as the media type 
 
 # Searching for games
 The search resource allows you to search for games, giving as response a JSON containing up to 10 games, with their respective ID's, names and total ratings.
