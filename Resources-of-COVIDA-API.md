@@ -124,8 +124,7 @@ curl
              "newDesc" : "Not so generic description"
          }
       ```
-If you only wish to change one of the parameters you can do so by not including the other parameter in the body, for example, if you only                                                          
-wanted to change the description this is how the body should be:
+If you only wish to change one of the parameters you can do so by not including the other parameter in the body, for example, if you only wanted to change the description this is how the body should be:
 
         
             {
