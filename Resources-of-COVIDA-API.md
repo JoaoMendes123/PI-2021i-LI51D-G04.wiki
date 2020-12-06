@@ -368,16 +368,10 @@ curl
 ```
 
 * Request:
-  * Body:
-    * max - The upper limit of the rating interval
-    * min - The lower limit of the rating interval
-    * example:
-      ```
-         {
-           "max" : "0",
-           "min" : "100"
-         }
-      ```
+  * Body: none
+  * Query
+    * maxRating - The upper limit of your rating interval
+    * minRating - The lower limit of your rating interval
 * Response:
   * Success:
     * Status code: 200
