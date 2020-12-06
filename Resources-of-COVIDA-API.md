@@ -401,4 +401,4 @@ curl -v -X GET -H "Content-Type: application/json" localhost:8000/covida/groups/
   * Common Errors:
     * 406 - Not Acceptable
 
-Please check the [Common Error Handling] section if you get one of these.(https://github.com/JoaoMendes123/PI-2021i-LI51D-G04/wiki/Common-Error-Handling)
+Please check the [Common Error Handling](https://github.com/JoaoMendes123/PI-2021i-LI51D-G04/wiki/Common-Error-Handling) section if you get one of these.
