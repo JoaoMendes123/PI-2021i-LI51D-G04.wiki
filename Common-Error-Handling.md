@@ -7,7 +7,7 @@ To resolve this issue, please make sure your request is formed according to the 
 # 404 - Not Found
 
 If you've encountered the 404 Error, it could mean one of two things:
-1.  The functionality you tried to use cannot be used yet because there is no content available on the database. Example:
+1.  The resource you tried to use cannot be used yet because there is no content available on the database. Example:
           
            
 If you haven't created any group but try to list groups you'll get the 404 - Not Found error together with this response:
@@ -21,14 +21,14 @@ To resolve this issue, simply create the content you want to access, before tryi
 
 ***
 
-2.  The URL has an invalid endpoint, which could mean the functionality you're trying to use does not exist, or the group  you've tried to access does not exist.
+2.  The URL has an invalid endpoint, which could mean the resource you're trying to use does not exist, or the group  you've tried to access does not exist.
           To resolve this issue, please set the URL according to documentation and check if you've misspelled the name of the group you're trying to access.
 
 # 406 - Not Acceptable
 
 The 406 Error means that no content exists for the body or query parameters inserted. Example:
 
-If you have a group with games which rating spans from 70 to 90, but use the sort functionality with the rating interval from 30 to 40, you'll get this response:
+If you have a group with games which rating spans from 70 to 90, but use the sort resource with the rating interval from 30 to 40, you'll get this response:
 ```
 {
     "error": "No games fit in given rating interval",
@@ -54,7 +54,7 @@ The 409 Error is sent when your request is valid but the server isn't able to co
     "uri": "/covida/groups/remove/Group+1"
 }
 ```
-To resolve this issue, use the List Groups and Show Groups functionality to make sure the parameters you've inserted are valid.
+To resolve this issue, use the List Groups and Show Groups resource to make sure the parameters you've inserted are valid.
 
 # 422 - Unprocessable Entity
 
