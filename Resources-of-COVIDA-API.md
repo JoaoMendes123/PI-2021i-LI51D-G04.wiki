@@ -20,46 +20,52 @@ curl
     * Status code: 200
     * body example:
 ```
-[
-    {
-        "id": 1,
-        "name": "Game 1",
-        "total_rating": 93.6699433421581
+{
+    "status": {
+        "message": "Displaying search results",
+        "result": [
+            {
+                "id": 1,
+                "name": "Game 1",
+                "total_rating": 93.6699433421581
+            },
+            {
+                "id": 2,
+                "name": "Game 2",
+                "total_rating": 85.52172591511655
+            },
+            {
+                "id": 3,
+                "name": "Game 3",
+                "total_rating": 99.11115655788021
+            },
+            {
+                "id": 4,
+                "name": "Game 4"
+            },
+            {
+                "id": 5,
+                "name": "Game 5",
+                "total_rating": 64.97107212663785
+            },
+            {
+                "id": 6,
+                "name": "Game 6"
+            },
+            {
+                "id": 7,
+                "name": "Game 7",
+                "total_rating": 72.15005401121425
+            },
+            {
+                "id": 8,
+                "name": "Game 8",
+                "total_rating": 82.3334560088026
+            }
+        ]
     },
-    {
-        "id": 2,
-        "name": "Game 2",
-        "total_rating": 85.52172591511655
-    },
-    {
-        "id": 3,
-        "name": "Game 3",
-        "total_rating": 99.11115655788021
-    },
-    {
-        "id": 4,
-        "name": "Game 4"
-    },
-    {
-        "id": 5,
-        "name": "Game 5",
-        "total_rating": 64.97107212663785
-    },
-    {
-        "id": 6,
-        "name": "Game 6"
-    },
-    {
-        "id": 7,
-        "name": "Game 7",
-        "total_rating": 72.15005401121425
-    },
-    {
-        "id": 8,
-        "name": "Game 8",
-        "total_rating": 82.3334560088026
-    }
-]
+    "uri": "/covida/games/search?name=example"
+}
 ```
 # Creating a group
 ```
@@ -83,8 +89,15 @@ curl
     * Body: 
        ```
           {
-             "status": "group Grupo 1 created successfully.",
-             "uri": "/covida/groups/create"
+              "status": {
+                  "message": "Group sucessfully Created.",
+                  "result": {
+                      "name": "Group 1",
+                      "description": "Generic description",
+                      "games": []
+                  }
+              },
+              "uri": "/covida/groups/create/Group+1"
           }
        ```
 * Common Errors:
@@ -125,11 +138,15 @@ wanted to change the description this is how the body should be:
     * Status code: 200
     * Body example:
          ```
-          Group successfully edited to
             {
-               "name": "Group 2",
-               "description": "Not so generic description",
-               "games": []
+                "status": {
+                    "message": "Group sucessfully edited.",
+                    "result": {
+                        "name": "Group 2",
+                        "description": "Not so generic description"
+                    }
+                },
+                "uri": "/covida/groups/edit/Group+1"
             }
          ```
   * Common Errors:
@@ -156,49 +173,45 @@ curl
     * Status code: 200
     * Body example:
 ```
-         [
-    {
-        "name": "Group1",
-        "description": "Generic description 1",
-        "games": [
+{
+    "status": {
+        "message": "Listing all groups",
+        "result": [
             {
-                "id": 1,
-                "name": "Game 1",
-                "total_rating": 93.67216655864405
+                "name": "Group 1",
+                "description": "Not so generic description",
+                "games": [
+                    {
+                        "id": 1,
+                        "name": "Game 1",
+                        "total_rating": 89.1590627164617
+                    },
+                    {
+                        "id": 2,
+                        "name": "Game 2",
+                        "total_rating": 83.08639686658546
+                    },
+                    {
+                        "id": 3,
+                        "name": "Game 3",
+                        "total_rating": 78.3080223324581
+                    }
+                ]
             },
             {
-                "id": 2,
-                "name": "Game 2",
-                "total_rating": 89.1590627164617
+                "name": "Group 2",
+                "description": "Generic description",
+                "games": []
             },
             {
-                "id": 3,
-                "name": "Game 3",
-                "total_rating": 82.59174716425746
-            },
-            {
-                "id": 4,
-                "name": "Game 4",
-                "total_rating": 74.9577789549123
-            },
-            {
-                "id": 5,
-                "name": "Game 5",
-                "total_rating": 71.26547279707515
+                "name": "Group 3",
+                "description": "Generic description",
+                "games": []
             }
         ]
     },
-    {
-        "name": "Group 2",
-        "description": "Generic description 2",
-        "games": []
-    },
-    {
-        "name": "Group 3"
-        "description": "Generic description 3",
-        "games": []
-    }
-]
+    "uri": "/covida/groups/list"
+}
 ```
    * Common Errors
      * 404 - Not Found
@@ -217,8 +230,35 @@ curl
   * Success:
     * Status code: 200
     * Body example:
-      ```
-      ```
+```
+{
+    "status": {
+        "message": "Displaying group Group 1",
+        "result": {
+            "name": "Group 1",
+            "description": "Not so generic description",
+            "games": [
+                {
+                    "id": 1,
+                    "name": "Game 1",
+                    "total_rating": 89.1590627164617
+                },
+                {
+                    "id": 2,
+                    "name": "Game 2",
+                    "total_rating": 83.08639686658546
+                },
+                {
+                    "id": 3,
+                    "name": "Game 3",
+                    "total_rating": 78.3080223324581
+                }
+            ]
+        }
+    },
+    "uri": "/covida/groups/show/Group+1"
+}
+```
   * Common Errors
     * 404 - Not Found
     * 406 - Not Acceptable
@@ -248,8 +288,19 @@ To find the ID of the game you want, please use the Search functionality previou
   * Success:
     * Status code: 200
     * Body example:
-      ```
-      ```
+```
+{
+    "status": {
+        "message": "Game 4 successfully added to group Group 1",
+        "result": {
+            "id": 4,
+            "name": "Game 4",
+            "total_rating": 66.82113340436895
+        }
+    },
+    "uri": "/covida/groups/add/Group+1"
+}
+```
   * Common Errors:
     * 422 - Unprocessable Entity
     * 404 - Not Found
@@ -281,8 +332,19 @@ To find the ID of the game you want, please use the Search functionality previou
   * Success:
     * Status code: 200
     * Body example:
-      ```
-      ```
+```
+{
+    "status": {
+        "message": "Game successfully removed",
+        "result": {
+            "id": 4,
+            "name": "Game 4",
+            "total_rating": 66.82113340436895
+        }
+    },
+    "uri": "/covida/groups/remove/Group+1"
+}
+```
   * Common Errors:
     * 422 - Unprocessable Entity
     * 404 - Not Found
@@ -316,8 +378,26 @@ curl
   * Success:
     * Status code: 200
     * Body example:
-      ```
-      ```
+```
+{
+    "status": {
+        "message": "Games that fit interval:",
+        "result": [
+            {
+                "id": 1,
+                "name": "Game 1",
+                "total_rating": 89.1590627164617
+            },
+            {
+                "id": 2,
+                "name": "Game 2",
+                "total_rating": 83.08639686658546
+            }
+        ]
+    },
+    "uri": "/covida/groups/sort/Group+1"
+}
+```
   * Common Errors:
     * 406 - Not Acceptable
 
