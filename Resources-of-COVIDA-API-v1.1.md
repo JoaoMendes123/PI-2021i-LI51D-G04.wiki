@@ -83,4 +83,46 @@ curl -v localhost:8000/covida/games/search?name=[searchString]
     "uri": "/covida/games/search?name=example"
 }
 ```
+## Creating a group
+```
+POST /groups/create/
+```
+```
+curl -XPOST -H "Content-Type: application/json" -d "{\"name\":\"[groupName]\",\"desc\": \"[description]\"}" localhost:8000/covida/groups/
+```
+* Request
+  * Body: 
+    * name - Name of the Group
+    * desc - The description of the group
+    * example:
+        ```
+         {
+             "name" : "Generic name"
+             "desc" : "Generic description"
+         }
+        ```
+* Response:
+  * Success
+    * Status code: 201
+    * Body: 
+       ```
+          {
+              "status": {
+                  "message": "Group successfully Created.",
+                  "result": {
+                      "name": "Group 1",
+                      "description": "Generic description",
+                      "games": []
+                  }
+              },
+              "uri": "/covida/groups/create/Group+1"
+          }
+       ```
+* Common Errors:
+  * 404 - Resource not Found
+  * 502 - Bad Gateway
+
+Please check the Common Error Handling section if you get one of these.
+
+
 
