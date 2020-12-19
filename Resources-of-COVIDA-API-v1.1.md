@@ -14,6 +14,6 @@ Before starting to manage your groups you must first start your ElasticSearch se
 PUT http://localhost:9200/groups
 ```
 ```
-curl -XPUT http://localhost:9200/test
+curl -XPUT http://localhost:9200/groups
 ```
 
