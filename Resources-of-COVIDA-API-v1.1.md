@@ -125,5 +125,54 @@ curl -XPOST -H "Content-Type: application/json" -d "{\"name\":\"[groupName]\",\"
 
 Please check the Common Error Handling section if you get one of these.
 
+## Editing a Group
+```
+PUT /groups/edit/[groupID]
+```
+```
+curl -XPUT -H "Content-Type: application/json" -d "{\"newName\": \"[newName]\",\"newDesc\":\"[newDesc]\"}" localhost:8000/covida/groups/[groupID]
+```
+* Request
+  * Body:
+    * newName - The new name you wish to give the group
+    * newDesc - The new description you wish to give the group
+    * example:
+      ```
+         {
+             "newName" : "Group 2",
+             "newDesc" : "Not so generic description"
+         }
+      ```
+If you only wish to change one of the parameters you can do so by not including the other parameter in the body, for example, if you only wanted to change the description this is how the body should be:
+
+        
+            {
+                "newDesc" : "Not so generic description"
+            }
+       
+
+* Response:
+  * Success:
+    * Status code: 200
+    * Body example:
+         ```
+            {
+                "status": {
+                    "message": "Group sucessfully edited.",
+                    "result": {
+                        "name": "Group 2",
+                        "description": "Not so generic description"
+                    }
+                },
+                "uri": "/covida/groups/edit/Group+1"
+            }
+         ```
+  * Common Errors:
+    * 422 - Unprocessable Entity
+    * 404 - Not Found
+    * 406 - Not Acceptable
+
+Please check the Common Error Handling section if you get one of these.
+
 
 
