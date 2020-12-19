@@ -110,7 +110,7 @@ curl -XPOST -H "Content-Type: application/json" -d "{\"name\":\"[groupName]\",\"
               "status": {
                   "message": "Group successfully Created.",
                   "result": {
-                      "id": "0" 
+                      "id": 0
                       "name": "Group 1",
                       "description": "Generic description",
                       "games": []
