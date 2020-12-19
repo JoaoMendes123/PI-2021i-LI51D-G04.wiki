@@ -116,7 +116,7 @@ curl -XPOST -H "Content-Type: application/json" -d "{\"name\":\"[groupName]\",\"
                       "games": []
                   }
               },
-              "uri": "/covida/groups/create/0"
+              "uri": "/covida/groups/"
           }
        ```
 * Common Errors:
