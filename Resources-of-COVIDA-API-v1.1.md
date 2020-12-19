@@ -17,3 +17,70 @@ PUT http://localhost:9200/groups
 curl -XPUT http://localhost:9200/groups
 ```
 
+## Searching for games
+The search resource allows you to search for games, giving as response a JSON containing up to 10 games, with their respective ID's, names and total ratings.
+
+```
+GET /games/search?[name]
+```
+```
+curl -v localhost:8000/covida/games/search?name=[searchString]
+```
+* Request:
+  * Body: none
+  * Query: 
+    * name - String that you wish to search for
+
+* Response:
+  * Success:
+    * Status code: 200
+    * body example:
+```
+{
+    "status": {
+        "message": "Displaying search results",
+        "result": [
+            {
+                "id": 1,
+                "name": "Game 1",
+                "total_rating": 93.6699433421581
+            },
+            {
+                "id": 2,
+                "name": "Game 2",
+                "total_rating": 85.52172591511655
+            },
+            {
+                "id": 3,
+                "name": "Game 3",
+                "total_rating": 99.11115655788021
+            },
+            {
+                "id": 4,
+                "name": "Game 4"
+            },
+            {
+                "id": 5,
+                "name": "Game 5",
+                "total_rating": 64.97107212663785
+            },
+            {
+                "id": 6,
+                "name": "Game 6"
+            },
+            {
+                "id": 7,
+                "name": "Game 7",
+                "total_rating": 72.15005401121425
+            },
+            {
+                "id": 8,
+                "name": "Game 8",
+                "total_rating": 82.3334560088026
+            }
+        ]
+    },
+    "uri": "/covida/games/search?name=example"
+}
+```
+
