@@ -110,12 +110,13 @@ curl -XPOST -H "Content-Type: application/json" -d "{\"name\":\"[groupName]\",\"
               "status": {
                   "message": "Group successfully Created.",
                   "result": {
+                      "id": "0" 
                       "name": "Group 1",
                       "description": "Generic description",
                       "games": []
                   }
               },
-              "uri": "/covida/groups/create/Group+1"
+              "uri": "/covida/groups/create/0"
           }
        ```
 * Common Errors:
