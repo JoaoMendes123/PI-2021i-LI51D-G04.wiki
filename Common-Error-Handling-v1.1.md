@@ -19,8 +19,6 @@ If you haven't created any group but try to list groups you'll get the 404 - Not
 ```
 To resolve this issue, simply create the content you want to access, before trying to access it.
 
-***
-
 2.  The URL has an invalid endpoint, which could mean the resource you're trying to use does not exist, or the group  you've tried to access does not exist.
           To resolve this issue, please set the URL according to documentation and check if you've misspelled the id of the group you're trying to access.
 
