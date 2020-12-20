@@ -108,9 +108,8 @@ curl -v -X POST -H "Content-Type: application/json" -d "{\"desc\": \"[descriptio
           }
        ```
 * Common Errors:
-  * 422 - Unprocessable Entity
-  * 409 - Conflict
-
+  * 404 - Resource Not Found
+  * 502 -
 Please check the Common Error Handling section if you get one of these.
 
 # Editing a Group
