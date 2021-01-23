@@ -42,4 +42,13 @@ You are able to start using our API in 6 easy steps!!
 3. If you already had it then please make sure you're using the default port of the API(9200), if you didn't have it before, this step is a freeby to you. 
 4. Run **.\bin\elasticsearch.bat**
 5. After waiting for elasticsearch Server to start, run **COVIDA\APP\cov_server.js** 
-6. You've done it! Now just go to your favourite browser and type localhost:8000/site or simply click -[here](http://localhost:8000/site)
+6. You've done it! Now just go to your favourite browser and type localhost:8000/site or simply click [here](http://localhost:8000/site)
+
+
+## Previous COVIDA releases
+* v1.0 - [Resources of COVIDA API](https://github.com/JoaoMendes123/PI-2021i-LI51D-G04/wiki/Resources-of-COVIDA-API-v1.0)
+* v1.1 - [Resources of COVIDA API](https://github.com/JoaoMendes123/PI-2021i-LI51D-G04/wiki/Resources-of-COVIDA-API-v1.1)
+## Error Handling
+* v1.0 - [Common Errors Handling](https://github.com/JoaoMendes123/PI-2021i-LI51D-G04/wiki/Common-Error-Handling-v1.0)
+* v1.1 - [Common Errors Handling](https://github.com/JoaoMendes123/PI-2021i-LI51D-G04/wiki/Common-Error-Handling-v1.1)
+
