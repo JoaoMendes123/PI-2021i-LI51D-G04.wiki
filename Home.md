@@ -42,4 +42,4 @@ You are able to start using our API in 6 easy steps!!
 3. If you already had it then please make sure you're using the default port of the API(9200), if you didn't have it before, this step is a freeby to you. 
 4. Run **.\bin\elasticsearch.bat**
 5. After waiting for elasticsearch Server to start, run **COVIDA\APP\cov_server.js** 
-6. You've done it! Now just go to your favourite browser and type localhost:8000/site or simply click -[here](localhost:8000/site)
+6. You've done it! Now just go to your favourite browser and type localhost:8000/site or simply click -[here](http://localhost:8000/site)
